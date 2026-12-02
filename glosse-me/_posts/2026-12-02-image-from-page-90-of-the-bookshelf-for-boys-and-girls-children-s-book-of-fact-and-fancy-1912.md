@@ -11,7 +11,7 @@ type: photo
 source_url: ''
 ---
 
-![](https://www.flickr.com/photo_download.gne?id=14586675740&secret=ce61cd0103&size=o&source=photoPageEngagement)
+![](https://res.cloudinary.com/drei0owoe/image/upload/v1796244301/tumblr/posts/2026-12-02-43f9a905018a.jpg)
 
 
 **Identifier**: bookshelfforboys00univ9

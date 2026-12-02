@@ -7,6 +7,7 @@ First target: [fromdaysoff.tumblr.com](https://fromdaysoff.tumblr.com/) to gloss
 
 | Path | What it is |
 |---|---|
+| `scripts/localize_images.py` | Copies pictures that a post links to from other sites (for example a Flickr link pasted into the editor) onto Cloudinary and rewrites the post to use the copy. Runs automatically when you publish, see "Pictures" below. Writes a results log. |
 | `scripts/tumblr_to_jekyll.py` | Importer. Pages through the Tumblr API, writes one Jekyll post per Tumblr post, uploads every image to Cloudinary as `tumblr/fromdaysoff/<post-id>_<n>`. Resumable, writes a `results-log-*.txt` on every run. |
 | `glosse-me/` | The Jekyll site: theme, plugin and the 305 imported posts in `_posts/`. |
 | `glosse-me/raw/` | Each post's full Tumblr API response, so posts can be re-rendered without calling the API again. |
@@ -40,6 +41,13 @@ The editor lives at `/admin/` (for now `https://jubilancy.github.io/tumblr-to-je
 Fields the CMS doesn't know about (`images`, `reblog_trail`, `id`, `permalink` on imported posts) are written back unchanged, per Sveltia's docs. Check the first commit it makes to a post to confirm nothing was dropped.
 
 The Cloudinary **API key** in the config is public by design; never put the API secret there.
+
+## Pictures
+
+- **Cover tile:** the first picture in a post's text is its cover on the home page and in the grid. It can be a Markdown image or an `<img>` tag. Posts with no picture show as a text card.
+- **Hosting:** when you publish (every push to `main`, including each save from the admin), the build copies any picture that still points at another site onto your Cloudinary, rewrites the post to use the copy, and commits that change back (`Host pictures on Cloudinary [skip ci]`). So pasting a web address of an image into the editor is enough; you don't need to upload it yourself. Pictures you pick with the Cloudinary button are already hosted.
+- **One-time setup:** add a repository secret named `CLOUDINARY_URL` with the value `cloudinary://<api_key>:<api_secret>@<cloud_name>` (GitHub: Settings, Secrets and variables, Actions, New repository secret). Without it the step is skipped with a notice and pictures stay where they are.
+- **If an upload fails** (the other site blocks Cloudinary, or the file is too big), the post keeps its original link, the site still builds, and the reason is in the workflow log. Such a picture still becomes the cover, as a square, because its size isn't known.
 
 ## Run the importer
 
