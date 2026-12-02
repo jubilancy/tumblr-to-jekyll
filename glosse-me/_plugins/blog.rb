@@ -17,9 +17,11 @@
 #    the raw front matter is read here to keep multi-word terms intact.
 #
 # 2. Cover images for posts made in the CMS: a post without an `images` list gets
-#    one built from the Cloudinary images in its body, with each image's size looked
-#    up from Cloudinary at build time (the fl_getinfo flag; cached in .jekyll-cache).
-#    The tile grid needs the size to reserve space for the picture.
+#    one built from the pictures in its body, in order, so the FIRST picture of every
+#    post is its cover tile. Pictures on Cloudinary get their size looked up at build
+#    time (the fl_getinfo flag; cached in .jekyll-cache). A picture on another site has
+#    no known size, so its tile falls back to a square (the publish workflow normally
+#    copies such pictures to Cloudinary first, see scripts/localize_images.py).
 #
 # 3. Images in posts are served resized (max 1400px, automatic format and quality)
 #    and lazy-loaded, with the full-size URL kept in data-full for the lightbox.
@@ -64,7 +66,10 @@ module Blog
     safe true
     priority :highest
 
-    IMG_MD = %r{!\[([^\]]*)\]\((https://res\.cloudinary\.com/[^/\s)]+/image/upload/(?:[^/\s)]+/)*v\d+/[^\s)]+)\)}.freeze
+    # Markdown images and <img> tags with web addresses, in the order they appear.
+    MD_IMG = %r{!\[([^\]]*)\]\(\s*<?(https?://[^)\s>]+)>?(?:\s+"[^"]*")?\s*\)}.freeze
+    HTML_IMG = %r{<img\b[^>]*?\bsrc\s*=\s*["'](https?://[^"']+)["'][^>]*>}i.freeze
+    CLOUDINARY_UPLOAD = %r{\Ahttps://res\.cloudinary\.com/[^/]+/image/upload/}.freeze
 
     def generate(site)
       @cache_path = File.join(site.source, site.config["cache_dir"] || ".jekyll-cache", "blog-image-sizes.json")
@@ -73,16 +78,20 @@ module Blog
 
       site.posts.docs.each do |doc|
         next unless Array(doc.data["images"]).empty?
-        found = doc.content.scan(IMG_MD)
+        found = pictures_in(doc.content)
         next if found.empty?
         doc.data["images"] = found.map do |alt, url|
-          clean = url.sub(%r{(/image/upload/)(?:[^/]+/)*(v\d+/)}, '\1\2')
-          unless @sizes.key?(clean)
-            @sizes[clean] = lookup(clean)
-            changed = true
+          if url.match?(CLOUDINARY_UPLOAD)
+            clean = url.sub(%r{(/image/upload/)(?:[^/]+/)*(v\d+/)}, '\1\2')
+            unless @sizes.key?(clean)
+              @sizes[clean] = lookup(clean)
+              changed = true
+            end
+            w, h = @sizes[clean]
+            { "url" => clean, "width" => w, "height" => h, "alt" => alt }
+          else
+            { "url" => url, "width" => nil, "height" => nil, "alt" => alt }
           end
-          w, h = @sizes[clean]
-          { "url" => clean, "width" => w, "height" => h, "alt" => alt }
         end
       end
 
@@ -92,6 +101,20 @@ module Blog
     end
 
     private
+
+    def pictures_in(text)
+      found = []
+      text.scan(MD_IMG) do
+        md = Regexp.last_match
+        found << [md.begin(0), md[1], md[2]]
+      end
+      text.scan(HTML_IMG) do
+        md = Regexp.last_match   # grab it first: the alt lookup below runs another match
+        alt = md[0][/\balt\s*=\s*["']([^"']*)["']/i, 1].to_s
+        found << [md.begin(0), alt, md[1]]
+      end
+      found.sort_by(&:first).map { |_, alt, url| [alt, url] }.uniq { |_, url| url }
+    end
 
     # Cloudinary's fl_getinfo flag returns the original's size as JSON.
     def lookup(url)

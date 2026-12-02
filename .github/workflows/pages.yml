@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # lets the build commit hosted-image rewrites back (push events only)
   pages: write
   id-token: write
 
@@ -23,6 +23,36 @@ jobs:
         working-directory: glosse-me
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history so the hosted-image commit can be pushed cleanly
+
+      - uses: astral-sh/setup-uv@v7
+
+      # Pictures a post links to from other sites (e.g. a Flickr link pasted into the
+      # editor) are copied to Cloudinary and the post is rewritten to use the copy.
+      # Needs the repository secret CLOUDINARY_URL; without it this step is skipped.
+      # Pushes made with GITHUB_TOKEN don't start another run, so there is no loop, and
+      # the build below already sees the rewritten posts.
+      - name: Host pictures from other sites on Cloudinary
+        if: github.event_name == 'push'
+        working-directory: .
+        continue-on-error: true
+        env:
+          CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
+        run: |
+          if [ -z "$CLOUDINARY_URL" ]; then
+            echo "::notice::CLOUDINARY_URL secret not set; leaving pictures where they are"
+            exit 0
+          fi
+          uv run scripts/localize_images.py --site glosse-me
+          if ! git diff --quiet -- glosse-me/_posts; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add glosse-me/_posts
+            git commit -m "Host pictures on Cloudinary [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
 
       - uses: ruby/setup-ruby@v1
         with:
