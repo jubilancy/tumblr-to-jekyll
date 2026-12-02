@@ -6,12 +6,15 @@ published: true
 themes: Children's literature, Children's encyclopedias and dictionaries, Literature, Encyclopedias and dictionaries
 categories: family_history_library, brighamyounguniversityidaho, americana
 tags:
-  - Children's literature, Children's encyclopedias and dictionaries, Literature, Encyclopedias and dictionaries
+  - Children's literature
+  - Children's encyclopedias and dictionaries
+  - Literature
+  - Encyclopedias and dictionaries
 type: photo
 source_url: ''
 ---
 
-![](https://www.flickr.com/photo_download.gne?id=14586675740&secret=ce61cd0103&size=o&source=photoPageEngagement)
+![](https://res.cloudinary.com/drei0owoe/image/upload/v1796244301/tumblr/posts/2026-12-02-43f9a905018a.jpg)
 
 
 **Identifier**: bookshelfforboys00univ9
