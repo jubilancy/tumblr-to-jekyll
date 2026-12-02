@@ -27,7 +27,7 @@ Top bar, then a masonry of tiles (one tile per post, `⧉ 9` marks posts with se
 
 ## Admin (Sveltia CMS)
 
-The editor lives at `/admin/` (for now `https://jubilancy.github.io/tumblr-to-jekyll/admin/`). Config: `glosse-me/admin/config.yml`.
+The editor lives at `/admin/` (`https://pix.glosse.me/admin/`). Config: `glosse-me/admin/config.yml`.
 
 **Sign in:** click **Sign In Using Access Token** and paste a GitHub personal access token. Create a fine-grained token for this repo only with **Contents: read and write** (GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens). The **Sign In with GitHub** button needs an OAuth client, which isn't set up yet.
 
@@ -72,7 +72,7 @@ cd glosse-me && bundle install && bundle exec jekyll serve
 
 ## Deploy
 
-Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. Pushes to `main` build and deploy; pull requests only build. The site is at `https://jubilancy.github.io/tumblr-to-jekyll/` for now. To move it to `blog.glosse.me`, set `url: https://blog.glosse.me` and `baseurl: ""` in `glosse-me/_config.yml`, add a `CNAME` file, and point a `blog` DNS record at GitHub Pages.
+Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. Pushes to `main` build and deploy; pull requests only build. The site is at `https://pix.glosse.me/` (custom domain set in Settings → Pages; `url` and `baseurl` in `glosse-me/_config.yml` match it). If the address ever changes, change those two lines to match, or every stylesheet, script and link will point at the wrong path.
 
 ## Status
 

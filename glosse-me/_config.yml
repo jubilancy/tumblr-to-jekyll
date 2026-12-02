@@ -3,10 +3,10 @@ tagline: an archive of fromdaysoff.tumblr.com
 description: Archive of fromdaysoff.tumblr.com
 lang: en
 
-# GitHub Pages project site for now. When it moves to blog.glosse.me, set
-# url: https://blog.glosse.me and baseurl: "".
-url: https://jubilancy.github.io
-baseurl: /tumblr-to-jekyll
+# The site is served from its own subdomain (pix.glosse.me), so there is no base path.
+# (On the old jubilancy.github.io/tumblr-to-jekyll address this had to be baseurl: /tumblr-to-jekyll.)
+url: https://pix.glosse.me
+baseurl: ""
 timezone: UTC
 
 # Posts without their own `permalink` (new ones made in the CMS) get /post/<slug>/.
