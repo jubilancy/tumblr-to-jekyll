@@ -3,8 +3,8 @@ tagline: an archive of fromdaysoff.tumblr.com
 description: Archive of fromdaysoff.tumblr.com
 lang: en
 
-# GitHub Pages project site for now. When it moves to blog.glosse.me, set
-# url: https://blog.glosse.me and baseurl: "".
+# GitHub Pages project site for now. When it moves to pix.glosse.me, set
+# url: https://pix.glosse.me and baseurl: "".
 url: https://jubilancy.github.io
 baseurl: /tumblr-to-jekyll
 timezone: UTC

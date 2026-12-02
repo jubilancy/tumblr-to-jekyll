@@ -72,7 +72,7 @@ cd glosse-me && bundle install && bundle exec jekyll serve
 
 ## Deploy
 
-Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. Pushes to `main` build and deploy; pull requests only build. The site is at `https://jubilancy.github.io/tumblr-to-jekyll/` for now. To move it to `blog.glosse.me`, set `url: https://blog.glosse.me` and `baseurl: ""` in `glosse-me/_config.yml`, add a `CNAME` file, and point a `blog` DNS record at GitHub Pages.
+Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. Pushes to `main` build and deploy; pull requests only build. The site is at `https://jubilancy.github.io/tumblr-to-jekyll/` for now. To move it to `pix.glosse.me`, set `url: https://pix.glosse.me` and `baseurl: ""` in `glosse-me/_config.yml`, add a `CNAME` file, and point a `blog` DNS record at GitHub Pages.
 
 ## Status
 
