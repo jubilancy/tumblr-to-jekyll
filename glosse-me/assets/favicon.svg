@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="lemon">
+  <title>lemon</title>
+  <!-- lemon body: an oval with a small nub at each end, tilted -->
+  <g transform="rotate(-35 32 34)">
+    <ellipse cx="9.5" cy="34" rx="5" ry="4" fill="#f5d130" stroke="#c99a00" stroke-width="2"/>
+    <ellipse cx="54.5" cy="34" rx="5" ry="4" fill="#f5d130" stroke="#c99a00" stroke-width="2"/>
+    <ellipse cx="32" cy="34" rx="23" ry="18" fill="#f9dc3d" stroke="#c99a00" stroke-width="2.5"/>
+    <!-- cover the seams where the nubs join the body -->
+    <ellipse cx="32" cy="34" rx="21.8" ry="16.8" fill="#f9dc3d"/>
+    <!-- shine -->
+    <path d="M17 27 C21 20 29 17 37 18" fill="none" stroke="#fff6b0" stroke-width="3" stroke-linecap="round"/>
+    <!-- soft shade underneath -->
+    <path d="M22 48 C30 52 42 51 49 44" fill="none" stroke="#e5b800" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  </g>
+  <!-- leaf at the top right -->
+  <path d="M43 15 C47 6 56 4 60 5 C60 11 54 18 45 18 Z" fill="#59a83a" stroke="#3d7d27" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M46 16 C51 12 55 9 58 7" fill="none" stroke="#3d7d27" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
