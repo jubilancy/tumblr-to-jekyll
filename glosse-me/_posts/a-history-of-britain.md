@@ -1,7 +1,7 @@
 ---
 layout: post
 title: A History of Britain
-date: 2026-12-18T13:11:00
+date: 2026-12-18T13:18:00
 published: true
 themes: a-history-of-britain, arthur-lockwood, john-webb, 1967, penguin-education, hazells-offset-ltd, british-history, school-textbooks
 categories: british-history, school-textbooks, 1967, penguin, education
